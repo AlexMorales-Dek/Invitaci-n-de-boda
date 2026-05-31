@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Nos Casamos! - Alejandro & Sofía</title>
+    <!-- Fuente elegante de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- PORTADA -->
+    <header class="hero">
+        <div class="hero-content">
+            <p class="subtitle">NUESTRA BODA</p>
+            <h1>Alejandro & Sofía</h1>
+            <p class="date-hero">31 . Octubre . 2026</p>
+            <div class="arrow-down">↓</div>
+        </div>
+    </header>
+
+    <!-- CONTADOR REGRESIVO -->
+    <section class="countdown-section">
+        <h2>Faltan muy pocos días...</h2>
+        <div class="countdown-container">
+            <div class="time-box"><span id="days">00</span><p>Días</p></div>
+            <div class="time-box"><span id="hours">00</span><p>Horas</p></div>
+            <div class="time-box"><span id="minutes">00</span><p>Minutos</p></div>
+            <div class="time-box"><span id="seconds">00</span><p>Segundos</p></div>
+        </div>
+    </section>
+
+    <!-- UBICACIÓN (GOOGLE MAPS) -->
+    <section class="location-section">
+        <h2>¿Dónde y Cuándo?</h2>
+        <div class="card">
+            <h3>Misa y Recepción</h3>
+            <p><strong>Hora:</strong> 17:00 hrs</p>
+            <p><strong>Lugar:</strong> Jardín de Eventos "Los Tulipanes"</p>
+            <p>Av. Principal #123, Toluca, Estado de México</p>
+            <!-- Botón interactivo a Google Maps (Usa una dirección real de Toluca/Metepec para la prueba) -->
+            <a href="https://maps.app.goo.gl/w6fGfVvV7QzD78M18" target="_blank" class="btn btn-maps">
+                📍 Ver Ubicación en Maps
+            </a>
+        </div>
+    </section>
+
+    <!-- CONFIRMACIÓN DE ASISTENCIA (WHATSAPP) -->
+    <section class="rsvp-section">
+        <h2>Confirmación de Asistencia</h2>
+        <p>Agradecemos que nos confirmes tu asistencia antes del 15 de Octubre para asegurar tu lugar.</p>
+        <!-- Reemplaza el número falso por el tuyo para calar cómo llega el mensaje automático -->
+        <a href="https://wa.me/5217220000000?text=¡Hola!%20Confirmo%20mi%20asistencia%20a%20la%20boda%20de%20Alejandro%20y%20Sofía.%20Pases:%202." 
+           target="_blank" class="btn btn-whatsapp">
+            💬 Confirmar por WhatsApp
+        </a>
+    </section>
+
+    <footer>
+        <p>Hecho con ❤️ por Alex Morales - Desarrollador Web</p>
+    </footer>
+
+    <!-- JAVASCRIPT PARA EL CONTADOR REAL -->
+    <script>
+        // Configura la fecha falsa del evento (Año, Mes [0-11], Día, Hora, Minutos)
+        const eventDate = new Date(2026, 9, 31, 17, 0, 0).getTime();
+
+        const countdown = setInterval(() => {
+            const now = new Date().getTime();
+            const difference = eventDate - now;
+
+            // Cálculos de tiempo
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            // Insertar en el HTML
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+
+            // Si el tiempo termina
+            if (difference < 0) {
+                clearInterval(countdown);
+                document.querySelector(".countdown-container").innerHTML = "<h3>¡Hoy es el gran día!</h3>";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
